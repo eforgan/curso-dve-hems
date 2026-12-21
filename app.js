@@ -20,6 +20,8 @@
   const finalPool = () => C.modules.flatMap((m) => (EX[m.id] && EX[m.id].final) || []);
   // imagen de referencia por módulo (banner)
   const IMG = { heliport: "Aproximación a un helipuerto elevado", rescate: "Rescate con grúa en montaña", nvg: "Vuelo nocturno con NVG", simulador: "Entrenamiento en simulador con visores" };
+  // destinatarios: aclaración que se repite en portada, módulo 0, exámenes y certificado
+  const AUD_TXT = "Curso dirigido a los pilotos de Modena Air Service, tanto de HEMS (sanitario) como de Offshore (plataformas, Base Magallanes).";
   const modImg = (n) => ([0, 3, 4, 5, 6, 11, 13].includes(n) ? (n % 2 ? "rescate" : "heliport") : [1, 9, 10].includes(n) ? "nvg" : "simulador");
 
   function renderSide() {
@@ -63,22 +65,23 @@
     const ISSUES = "https://github.com/eforgan/curso-dve-hems/issues/new";
     main.innerHTML = `<section class="hero" style="background-image:linear-gradient(100deg,rgba(0,32,90,.92) 0%,rgba(0,48,135,.78) 45%,rgba(0,48,135,.25) 100%),url(img/heliport.jpg)">
       <div class="hero-logo"><img src="img/logo_modena_air_service.jpg" alt="Modena Air Service"></div>
-      <p class="hero-kicker">Curso para tripulaciones HEMS · ${C.org}</p>
+      <p class="hero-kicker">Curso para pilotos de Modena Air Service · HEMS y Offshore</p>
       <h1>${C.title}</h1>
       <p class="hero-sub">Brownout, whiteout, niebla, nubes bajas, noche con y sin NVG y entrada inadvertida en IMC: cómo anticipar, evitar y gestionar la pérdida de referencias visuales.</p>
+      <p class="hero-aud">✈️ ${AUD_TXT}</p>
       <div class="hero-cta"><button class="btn alt" data-mod="0">Comenzar el curso ➔</button><a class="btn ghost light" href="#programa">Ver el programa</a></div>
     </section>
     <div class="kpi"><div><b>${C.modules.length}</b><span>módulos</span></div><div><b>${tot} h</b><span>de estudio estimadas</span></div><div><b>${MOD_N}</b><span>preguntas por examen de módulo</span></div><div><b>${FINAL_N}</b><span>preguntas en el examen final</span></div><div><b>80 %</b><span>para aprobar cada examen</span></div></div>
 
     <h2>Fundamentos</h2>
     <div class="split"><div>
-      <p>La pérdida de referencias visuales cerca del suelo es una de las causas más repetidas de accidentes de helicópteros. En la operación sanitaria (HEMS) el riesgo se multiplica: se aterriza en sitios no preparados, de día y de noche, con suelo suelto, nieve o agua, y siempre con la presión de un paciente que espera.</p>
-      <p>El eje del curso es el <strong>Boletín de Seguridad Operacional «Helicópteros: entornos visuales degradados» de la JST (Argentina, 2026)</strong>, que analiza accidentes argentinos como el LQ-FKA y propone técnicas de aterrizaje y despegue, coordinación de cabina y entrenamiento. El curso lo amplía con material de EASA/EHEST, FAA, NTSB, la Flight Safety Foundation (BARS) y la OACI, y lo adapta a la flota y a las bases de Modena.</p>
+      <p>La pérdida de referencias visuales cerca del suelo es una de las causas más repetidas de accidentes de helicópteros. En la operación sanitaria (HEMS) el riesgo se multiplica: se aterriza en sitios no preparados, de día y de noche, con suelo suelto, nieve o agua, y siempre con la presión de un paciente que espera. En la operación <strong>Offshore</strong> el desafío cambia de forma pero no de fondo: vuelo sobre el mar con horizonte pobre, bruma y nubes bajas, cubiertas pequeñas que se mueven y aproximaciones nocturnas o con visibilidad reducida.</p>
+      <p>El eje del curso es el <strong>Boletín de Seguridad Operacional «Helicópteros: entornos visuales degradados» de la JST (Argentina, 2026)</strong>, que analiza accidentes argentinos como el LQ-FKA y propone técnicas de aterrizaje y despegue, coordinación de cabina y entrenamiento. El curso lo amplía con material de EASA/EHEST, FAA, NTSB, la Flight Safety Foundation (BARS) y la OACI, y lo adapta a la flota y a las bases de Modena, incluida la operación a plataformas desde la Base Magallanes.</p>
       <p>La idea central es simple: <strong>no existe emergencia médica que justifique crear una segunda emergencia aeronáutica</strong>. Por eso el curso prioriza evitar el DVE, después mitigarlo y, como última barrera, saber recuperarse.</p>
     </div><figure class="pic"><img src="img/rescate.jpg" alt="Helicóptero sanitario en un rescate con grúa en montaña" loading="lazy"><figcaption>Imagen ilustrativa: rescate con grúa en montaña.</figcaption></figure></div>
 
     <h2>Objetivos</h2>
-    <div class="card objectives"><p style="margin-top:0"><strong>Objetivo general:</strong> que cada tripulante sea capaz de <strong>anticipar, evitar y gestionar</strong> la pérdida de referencias visuales en todas sus formas, con decisiones tempranas, técnicas adecuadas y una cabina coordinada.</p>
+    <div class="card objectives"><p style="margin-top:0"><strong>Objetivo general:</strong> que cada piloto de la empresa, de HEMS o de Offshore, sea capaz de <strong>anticipar, evitar y gestionar</strong> la pérdida de referencias visuales en todas sus formas, con decisiones tempranas, técnicas adecuadas y una cabina coordinada.</p>
     <strong>Al finalizar el curso vas a poder:</strong><ul>
       <li>Explicar qué es un entorno visual degradado, cómo se forma y por qué la experiencia no alcanza como protección.</li>
       <li>Reconocer las ilusiones y la desorientación espacial y confiar en los instrumentos cuando el cuerpo engaña.</li>
@@ -86,17 +89,21 @@
       <li>Aplicar las técnicas de aterrizaje y despegue en DVE que recomienda el boletín de la JST, dentro de las limitaciones del RFM.</li>
       <li>Coordinar la cabina con callouts, reparto de tareas y autoridad para abortar.</li>
       <li>Evitar la entrada inadvertida en IMC y, si ocurre, ejecutar la recuperación por instrumentos.</li>
-      <li>Relacionar los controles BARS y la normativa ANAC con la operación diaria de Modena HEMS.</li>
+      <li>Relacionar los controles BARS y la normativa ANAC con la operación diaria de Modena, en HEMS y en Offshore.</li>
     </ul></div>
 
     <h2>A quién va dirigido</h2>
+    <div class="box key"><strong class="t">El curso es para los pilotos de la empresa</strong><p style="margin:0">Está dirigido a los <strong>pilotos de Modena Air Service, tanto de HEMS como de Offshore</strong>, comandantes y copilotos. Los exámenes de módulo, el examen final y el certificado corresponden a ese público.</p></div>
+    <div class="aud main-aud">
+      <div><b>🚑 Pilotos HEMS</b><span>Comandantes y copilotos de BO 105 y AW109E en las bases sanitarias: sitios no preparados, brownout, whiteout, noche con y sin NVG.</span></div>
+      <div><b>🌊 Pilotos Offshore</b><span>Comandantes y copilotos de AW109 de la Base Magallanes que vuelan a las plataformas: horizonte sobre el mar, bruma, cubiertas pequeñas y aproximaciones con poca visibilidad.</span></div>
+    </div>
+    <p class="meta">También puede servir como material de consulta, sin ser su público principal, para:</p>
     <div class="aud">
-      <div><b>✈️ Pilotos HEMS</b><span>Comandantes y copilotos de BO 105 y AW109E, en tierra y en la Base Magallanes.</span></div>
       <div><b>🎓 Instructores y examinadores</b><span>Para planificar el entrenamiento, el simulador y los chequeos.</span></div>
       <div><b>🔧 Mecánicos y tripulantes técnicos</b><span>Que vigilan el terreno y apoyan la maniobra cuando los pilotos pierden la visual.</span></div>
       <div><b>🩺 Médicos y enfermeros de a bordo</b><span>Cabina estéril, presión de misión y decisión de no volar.</span></div>
-      <div><b>📡 Control operacional y despacho</b><span>Aceptación de misiones, meteorología y evaluación de riesgo.</span></div>
-      <div><b>🛡️ Seguridad operacional y clientes</b><span>Responsables del SMS, auditores BARS y personal de tierra de yacimientos y helipuertos.</span></div>
+      <div><b>📡 Control operacional y seguridad</b><span>Despacho, SMS, auditores BARS y personal de tierra de yacimientos, plataformas y helipuertos.</span></div>
     </div>
     <p class="meta">No hace falta una formación previa específica. Para los pilotos se presupone la licencia y la habilitación de tipo vigentes.</p>
 
@@ -130,6 +137,7 @@
       ? `<div class="mod-banner" style="background-image:linear-gradient(90deg,rgba(0,26,77,.88),rgba(0,26,77,.35)),url(img/${im}.jpg)"><p class="meta">Módulo ${m.n} · ${m.hours} h</p><h1>${m.title}</h1><p>${m.subtitle}</p><span class="cap">Imagen ilustrativa: ${IMG[im]}</span></div>`
       : `<p class="meta">Módulo ${m.n} · ${m.hours} h</p><h1>${m.title}</h1><p class="meta">${m.subtitle}</p>`;
     h += `<div class="chap-nav">${m.chapters.map((ch, j) => `<button class="btn sm ${j === c ? "" : "ghost"}" data-chap="${j}">${m.n}.${j + 1}</button>`).join("")}<button class="btn sm alt" data-quiz="1">📝 Examen (${MOD_N})</button>${practicePool(m).length ? `<button class="btn sm ghost" data-practice="1">Práctica</button>` : ""}</div>`;
+    if (c === 0 && m.n === 0) h += `<div class="box key"><strong class="t">Destinatarios</strong><p style="margin:0">${AUD_TXT} Cada módulo incluye contenidos comunes a ambas operaciones y capítulos específicos de Offshore.</p></div>`;
     if (c === 0 && m.objectives) h += `<div class="card objectives"><strong>Al finalizar este módulo serás capaz de:</strong><ul>${m.objectives.map((o) => `<li>${o}</li>`).join("")}</ul></div>`;
     const ch = m.chapters[c];
     h += `<h2>${m.n}.${c + 1} ${ch.title}</h2><div class="content">${ch.html}</div>`;
@@ -188,7 +196,7 @@
     const pool = finalPool();
     const qs = shuffleOptions(shuffle(pool).slice(0, FINAL_N));
     let left = FINAL_MIN * 60;
-    main.innerHTML = `<h1>Examen final</h1><p class="meta">${qs.length} preguntas de todos los módulos, distintas de las de los exámenes de módulo · ${FINAL_MIN} min · aprobación 80 %</p><div class="timer" id="timer"></div>${quizHTML(qs, "e")}<div id="res"></div><div class="chap-nav"><button class="btn" id="submit">Entregar examen</button></div>`;
+    main.innerHTML = `<h1>Examen final</h1><p class="meta">${qs.length} preguntas de todos los módulos, distintas de las de los exámenes de módulo · ${FINAL_MIN} min · aprobación 80 %</p><p class="meta">Para pilotos de Modena Air Service, HEMS y Offshore.</p><div class="timer" id="timer"></div>${quizHTML(qs, "e")}<div id="res"></div><div class="chap-nav"><button class="btn" id="submit">Entregar examen</button></div>`;
     const tick = () => { $("#timer").textContent = "⏱ " + String(Math.floor(left / 60)).padStart(2, "0") + ":" + String(left % 60).padStart(2, "0"); if (left-- <= 0) { clearInterval(examTimer); $("#submit").click(); } };
     tick(); examTimer = setInterval(tick, 1000);
     $("#submit").onclick = () => {
@@ -203,7 +211,7 @@
   function cert() {
     if (!S.final) { main.innerHTML = `<h1>🎓 Certificado</h1><p>Aprobá el examen final para generar tu certificado de finalización.</p>`; return; }
     main.innerHTML = `<div class="noprint"><label>Nombre completo: <input class="txt" id="nm" value="${S.name}" placeholder="Cap. Nombre Apellido"></label></div>
-    <div class="cert"><p>${C.org}</p><h1>Certificado de finalización</h1><p>Se certifica que</p><h2 id="cn" style="border:0">${S.name || "________________"}</h2><p>completó el curso <strong>${C.title}</strong><br>(fase teórica online) con una calificación final de <strong>${Math.round(S.final * 100)}%</strong>.</p><p>${S.finalDate || ""}</p><p class="meta">Certificado de finalización de estudio complementario. No constituye habilitación ni reemplaza el adiestramiento práctico (simulador/vuelo) exigido por el operador y la autoridad aeronáutica.</p></div>
+    <div class="cert"><p>${C.org}</p><h1>Certificado de finalización</h1><p>Se certifica que</p><h2 id="cn" style="border:0">${S.name || "________________"}</h2><p>completó el curso <strong>${C.title}</strong><br>para pilotos de HEMS y Offshore de Modena Air Service (fase teórica online) con una calificación final de <strong>${Math.round(S.final * 100)}%</strong>.</p><p>${S.finalDate || ""}</p><p class="meta">Certificado de finalización de estudio complementario. No constituye habilitación ni reemplaza el adiestramiento práctico (simulador/vuelo) exigido por el operador y la autoridad aeronáutica.</p></div>
     <button class="btn noprint" onclick="window.print()">🖨 Imprimir / guardar PDF</button>`;
     $("#nm").oninput = (e) => { S.name = e.target.value; save(); $("#cn").textContent = S.name || "________________"; };
   }

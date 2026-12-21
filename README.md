@@ -1,6 +1,6 @@
 # Curso: Vuelo HEMS en Entornos Visuales Degradados (DVE)
 
-Curso web autónomo (sin dependencias) para pilotos HEMS de Modena CEAC.
+Curso web autónomo (sin dependencias) para los pilotos de Modena Air Service, tanto de HEMS como de Offshore (Base Magallanes).
 Eje: Boletín JST "Helicópteros: entornos visuales degradados" (2026), ampliado con EHEST HE1, FSF, AOPA, AIN, NTSB.
 
 ## Uso
