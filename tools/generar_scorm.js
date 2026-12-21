@@ -3,8 +3,8 @@ const fs=require("fs"),path=require("path");global.window=global;
 // Lee data/*.js y escribe moodle/scorm/: un paquete SCORM 1.2 por módulo (SCORM_Mxx.zip),
 // con los capítulos del módulo y su examen de 5 preguntas (aprobación 80 %), más portada_general.html.
 const root=path.resolve(__dirname,"..");
-const files=["core","catalog",...Array.from({length:14},(_,i)=>"m"+String(i).padStart(2,"0")),...Array.from({length:13},(_,i)=>"ext/e"+String(i).padStart(2,"0")),"ext/bars","ext2/x00_catalogo","ext2/x01","ext2/x02","ext2/x03","ext2/x04","ext2/x05","ext2/x06","ext2/x07","ext2/x08","ext2/x09","ext2/x11","ext2/x12","ext/offshore","annex","exams"];
-for(const f of files)(0,eval)(fs.readFileSync(path.join(root,"data",f+".js"),"utf8"));
+const files=["core","catalog",...Array.from({length:14},(_,i)=>"m"+String(i).padStart(2,"0")),...Array.from({length:13},(_,i)=>"ext/e"+String(i).padStart(2,"0")),"ext/bars","ext2/x00_catalogo","ext2/x01","ext2/x02","ext2/x03","ext2/x04","ext2/x05","ext2/x06","ext2/x07","ext2/x08","ext2/x09","ext2/x11","ext2/x12","ext/offshore","annex","ext/accidentes","exams"];
+for(const f of files){const p=path.join(root,"data",f+".js");if(f==="ext/accidentes"&&!fs.existsSync(p))continue;(0,eval)(fs.readFileSync(p,"utf8"));}
 COURSE.finalize();
 const EX=COURSE.exams||{}, PASS=80, SITE="https://curso-dve-hems.vercel.app";
 const out=path.join(root,"moodle","scorm");fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
