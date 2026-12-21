@@ -1,0 +1,100 @@
+[
+ {
+  "mm": "00",
+  "title": "M00 — Fundamentos: qué es un entorno visual degradado",
+  "hours": 7,
+  "chapters": 8,
+  "subtitle": "Definiciones, taxonomía, siniestralidad y marco documental para HEMS"
+ },
+ {
+  "mm": "01",
+  "title": "M01 — Percepción y desorientación espacial",
+  "hours": 7,
+  "chapters": 9,
+  "subtitle": "Cómo se engaña el sistema sensorial en un DVE y cómo contrarrestarlo"
+ },
+ {
+  "mm": "02",
+  "title": "M02 — Aerodinámica y riesgos asociados a la superficie",
+  "hours": 8,
+  "chapters": 9,
+  "subtitle": "Efecto suelo, recirculación, vuelcos, momento de mástil, vortex ring y LTE"
+ },
+ {
+  "mm": "03",
+  "title": "M03 — Factores externos y evaluación del sitio de aterrizaje HEMS",
+  "hours": 8,
+  "chapters": 9,
+  "subtitle": "Terreno, meteorología, diseño del sitio, preparación y coordinación con tierra"
+ },
+ {
+  "mm": "04",
+  "title": "M04 — Gestión del riesgo y decisión de ir / no ir",
+  "hours": 9,
+  "chapters": 10,
+  "subtitle": "Lista EHEST de factores, Bowtie BARS, análisis previo al vuelo y presión de misión"
+ },
+ {
+  "mm": "05",
+  "title": "M05 — Técnicas de aterrizaje en DVE",
+  "hours": 10,
+  "chapters": 10,
+  "subtitle": "Aterrizaje con corrida, aproximación alta y toque, estacionario alto y descenso vertical"
+ },
+ {
+  "mm": "06",
+  "title": "M06 — Técnicas de despegue en DVE",
+  "hours": 8,
+  "chapters": 9,
+  "subtitle": "Máxima performance, despegue con velocidad y despegue rodado, con la lógica HEMS"
+ },
+ {
+  "mm": "07",
+  "title": "M07 — Coordinación de cabina y CRM en DVE",
+  "hours": 8,
+  "chapters": 9,
+  "subtitle": "Roles, callouts, transferencia de mandos y comunicación con el equipo sanitario y tierra"
+ },
+ {
+  "mm": "08",
+  "title": "M08 — Instrumentos, automatización y tecnología",
+  "hours": 8,
+  "chapters": 9,
+  "subtitle": "ADI, HSI, radar altímetro, piloto automático, NVG y sistemas de ayuda a la visión degradada"
+ },
+ {
+  "mm": "09",
+  "title": "M09 — Entrada inadvertida en IMC (IIMC): evitación y recuperación",
+  "hours": 9,
+  "chapters": 10,
+  "subtitle": "Estadística, decisiones, técnicas de recuperación y entrenamiento"
+ },
+ {
+  "mm": "10",
+  "title": "M10 — Operación nocturna y entornos especiales",
+  "hours": 7,
+  "chapters": 9,
+  "subtitle": "Noche, agua, nieve y montaña, humo y ceniza, urbano y yacimientos"
+ },
+ {
+  "mm": "11",
+  "title": "M11 — Casos de estudio",
+  "hours": 9,
+  "chapters": 9,
+  "subtitle": "LQ-FKA en profundidad y otros eventos relevantes, con análisis Bowtie y lecciones"
+ },
+ {
+  "mm": "12",
+  "title": "M12 — Programa de entrenamiento, evaluación y mejora continua",
+  "hours": 11,
+  "chapters": 10,
+  "subtitle": "Plan gradual en tierra, simulador y vuelo; estándares, debriefing y SMS"
+ },
+ {
+  "mm": "13",
+  "title": "M13 — Regulaciones, BARS y aplicación en Modena HEMS",
+  "hours": 14,
+  "chapters": 12,
+  "subtitle": "Cómo se materializan las normas y el estándar BARS en la gestión de DVE de la flota y los contratos de Modena HEMS"
+ }
+]
