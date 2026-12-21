@@ -89,7 +89,7 @@ const portada=`<div style="font-family:Arial,sans-serif;line-height:1.55">
 <p style="margin:0 0 10px"><img src="${SITE}/img/logo_modena_air_service.jpg" alt="Modena Air Service" style="height:60px;background:#fff;border-radius:6px;padding:4px"></p>
 <p style="margin:0;color:#ffd2b3;font-size:.95em">Curso para pilotos de Modena Air Service · HEMS y Offshore</p>
 <h2 style="margin:6px 0;color:#fff">${COURSE.title}</h2>
-<p style="margin:0">Brownout, whiteout, niebla, nubes bajas, noche con y sin NVG y entrada inadvertida en IMC: cómo anticipar, evitar y gestionar la pérdida de referencias visuales.</p></div>
+<p style="margin:0;color:#ffffff">Brownout, whiteout, niebla, nubes bajas, noche con y sin NVG y entrada inadvertida en IMC: cómo anticipar, evitar y gestionar la pérdida de referencias visuales.</p></div>
 <p><strong>${COURSE.modules.length} módulos</strong> · <strong>${tot} h</strong> de estudio estimadas · examen de <strong>5 preguntas</strong> por módulo · examen final de <strong>30 preguntas</strong> · aprobación <strong>80 %</strong>.</p>
 <p>${AUD}</p>
 <h3 style="color:${B}">Fundamentos</h3>
