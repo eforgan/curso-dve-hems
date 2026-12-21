@@ -6,7 +6,7 @@ Archivos de esta carpeta (generados desde `data/*.js`; si se edita el contenido,
 |---|---|
 | `Libro_M00.zip` … `Libro_M13.zip` | Un zip por módulo, para **Libro → Importar** (un capítulo por archivo HTML) |
 | `Libro_ANEXOS.zip` | Anexos A–E como capítulos de un Libro |
-| `Moodle_BancoPreguntas_DVE_HEMS.gift` | 236 preguntas, una categoría por módulo (`DVE HEMS/Mxx …`) |
+| `Moodle_BancoPreguntas_DVE_HEMS.gift` | 236 preguntas: por módulo, `Mxx …/Examen del módulo` (5) y `Mxx …/Práctica` (resto, 136 en total); `DVE HEMS/Examen final` (30, no repetidas) |
 
 ## 1. Estructura del curso
 Categoría: **HEMS / Piloto Aeroevacuador / DVE**. Una sección por módulo (0–13) más «Anexos» y «Evaluación final».
@@ -20,17 +20,19 @@ Cada sección: 1 actividad **Libro** + 1 **Cuestionario**.
 
 ## 3. Importar las preguntas
 *Banco de preguntas → Importar → Formato GIFT → subir el `.gift` → codificación UTF-8.*
-Se crean 14 categorías. Cada pregunta lleva identificador (`M05-Q03`) y retroalimentación general.
+Se crean 14 categorías de módulo, cada una con dos subcategorías, y la categoría «Examen final». Cada pregunta lleva identificador (`M05-EX3`, `M05-P07`, `FINAL-M05-1`) y retroalimentación general.
 
 ## 4. Cuestionarios (convención de CURSOS_HEMS)
 | Parámetro | Módulo | Examen final |
 |---|---|---|
-| Preguntas | las del módulo (15 a 21) | 40 al azar de todas las categorías (*Añadir → pregunta aleatoria*, 40) |
+| Preguntas | las 5 de `Mxx …/Examen del módulo` | las 30 de `Examen final` (no aparecen en los exámenes de módulo) |
 | Intentos | 2 | 1 |
-| Tiempo | 20 min | 90 min (la versión web usa 60 min; ajustar a su criterio) |
+| Tiempo | 10 min | 45 min (igual que la versión web) |
 | Aprobación | 80 % | 80 % |
 | Orden | barajado (preguntas y respuestas) | barajado |
 | Revisión | respuestas visibles tras el 2.º intento | tras cerrar el cuestionario |
+
+Opcional: un cuestionario de **Práctica** por módulo, sin calificación, con preguntas aleatorias de `Mxx …/Práctica`.
 
 ## 5. Condiciones de acceso (progresión)
 - Módulo *n+1*: restringir por **calificación** del cuestionario del módulo *n* ≥ 80 %.
