@@ -88,7 +88,7 @@ img{max-width:100%;height:auto}
 .pic{margin:12px 0}
 .pic img{display:block;width:100%;border-radius:12px;object-fit:cover;box-shadow:0 6px 18px rgba(0,0,0,.15)}
 .pic figcaption{font-size:.78rem;color:var(--mute);margin-top:6px}
-.aud{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.aud{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0}
 .aud>div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:10px;padding:14px 16px}
 .aud>div b{display:block;color:var(--blue);margin-bottom:4px}
 .aud>div span{font-size:.9rem;color:var(--mute)}
@@ -136,3 +136,6 @@ img{max-width:100%;height:auto}
   .cert h1{font-size:1.6rem}
   table{font-size:.85rem}
 }
+.hero-aud{margin:12px 0 0;max-width:640px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:8px 12px;font-weight:600}
+.main-aud>div{border-top-color:var(--orange)}
+.main-aud>div b{font-size:1.05rem}

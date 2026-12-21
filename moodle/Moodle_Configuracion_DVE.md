@@ -1,5 +1,7 @@
 # Carga en Moodle — Curso «Vuelo HEMS en Entornos Visuales Degradados (DVE)»
 
+**Destinatarios:** pilotos de Modena Air Service, tanto de HEMS como de Offshore. Al matricular, inscribir a ambos grupos (se pueden usar grupos de Moodle «HEMS» y «Offshore» para seguir el avance por separado).
+
 Archivos de esta carpeta (generados desde `data/*.js`; si se edita el contenido, regenerar):
 
 | Archivo | Uso |
