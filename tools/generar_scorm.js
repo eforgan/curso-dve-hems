@@ -92,12 +92,14 @@ const portada=`<div style="font-family:Arial,sans-serif;line-height:1.55">
 <p style="margin:0;color:#ffffff">Brownout, whiteout, niebla, nubes bajas, noche con y sin NVG y entrada inadvertida en IMC: cómo anticipar, evitar y gestionar la pérdida de referencias visuales.</p></div>
 <p><strong>${COURSE.modules.length} módulos</strong> · <strong>${tot} h</strong> de estudio estimadas · examen de <strong>5 preguntas</strong> por módulo · examen final de <strong>30 preguntas</strong> · aprobación <strong>80 %</strong>.</p>
 <p>${AUD}</p>
+<p style="border-left:5px solid ${B};background:#eaf1ff;padding:10px 14px;border-radius:6px">📩 <strong>Cualquier observación, sugerencia o experiencia para compartir</strong>, enviala a <a href="mailto:eforgan@gruppomodena.com">eforgan@gruppomodena.com</a>.</p>
 <h3 style="color:${B}">Fundamentos</h3>
 <p>La pérdida de referencias visuales cerca del suelo es una de las causas más repetidas de accidentes de helicópteros. En la operación sanitaria (HEMS) se aterriza en sitios no preparados, de día y de noche, con suelo suelto, nieve o agua y con la presión de un paciente que espera. En la operación Offshore el desafío es el vuelo sobre el mar con horizonte pobre, bruma y nubes bajas, cubiertas pequeñas y aproximaciones nocturnas o con visibilidad reducida.</p>
 <p>El eje del curso es el <strong>Boletín de Seguridad Operacional «Helicópteros: entornos visuales degradados» de la JST (Argentina, 2026)</strong>, ampliado con material de EASA/EHEST, FAA, NTSB, la Flight Safety Foundation (BARS) y la OACI, y adaptado a la flota y las bases de Modena, incluida la operación a plataformas desde la Base Magallanes.</p>
 <p style="border-left:5px solid ${O};background:#fff4e5;padding:10px 14px;border-radius:6px"><strong>No existe emergencia médica que justifique crear una segunda emergencia aeronáutica.</strong> Por eso el curso prioriza evitar el DVE, después mitigarlo y, como última barrera, saber recuperarse.</p>
 <h3 style="color:${B}">Objetivo general</h3>
 <p>Que cada piloto de la empresa, de HEMS o de Offshore, sea capaz de <strong>anticipar, evitar y gestionar</strong> la pérdida de referencias visuales en todas sus formas, con decisiones tempranas, técnicas adecuadas y una cabina coordinada.</p>
+<p>Cualquier observación, sugerencia o experiencia relacionada con el curso o con la operación en DVE se puede remitir a <a href="mailto:eforgan@gruppomodena.com">eforgan@gruppomodena.com</a>.</p>
 <h3 style="color:${B}">Cómo se cursa</h3>
 <ul><li>Cada sección tiene un módulo en formato SCORM: capítulos y, al final, el examen del módulo (5 preguntas, 80 % para aprobar).</li>
 <li>Los módulos se habilitan en orden: para abrir el siguiente hay que aprobar el anterior.</li>
