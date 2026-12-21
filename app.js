@@ -42,7 +42,7 @@
     h += `<div class="side-foot">Desarrollo <a href="https://github.com/eforgan" target="_blank" rel="noopener">@eforgan</a></div>`;
     side.innerHTML = h;
     const done = C.modules.filter((m) => passed(m.id)).length;
-    $("#global-progress").textContent = `${done}/${C.modules.length} módulos aprobados`;
+    $("#global-progress").innerHTML = `${done}/${C.modules.length}<span class="gp-l"> módulos aprobados</span>`; $("#global-progress").title = `${done} de ${C.modules.length} módulos aprobados`;
     $("#free-mode").checked = S.free;
   }
 
@@ -148,7 +148,13 @@
     h += `<div class="chap-nav">${c > 0 ? `<button class="btn ghost" data-chap="${c - 1}">⬅ Anterior</button>` : ""}${c < m.chapters.length - 1 ? `<button class="btn" data-chap="${c + 1}">Siguiente ➔</button>` : `<button class="btn alt" data-quiz="1">Ir al examen del módulo ➔</button>${practicePool(m).length ? `<button class="btn ghost" data-practice="1">Práctica opcional</button>` : ""}`}</div>`;
     main.innerHTML = h;
     // tablas anchas: desplazamiento horizontal en pantallas chicas
-    main.querySelectorAll(".content table").forEach((t) => { if (t.parentElement.classList.contains("tbl")) return; const w = document.createElement("div"); w.className = "tbl"; t.replaceWith(w); w.appendChild(t); });
+    wrapTables();
+  }
+
+  // tablas anchas: desplazamiento horizontal en pantallas chicas
+  function wrapTables() { main.querySelectorAll("table").forEach((t) => { if (t.parentElement.classList.contains("tbl")) return; const w = document.createElement("div"); w.className = "tbl"; t.replaceWith(w); w.appendChild(t); });
+    // diagramas anchos: en celular se ven a tamaño legible con desplazamiento horizontal
+    main.querySelectorAll("svg.fig").forEach((g) => { if (g.parentElement.classList.contains("figscroll")) return; const vb = (g.getAttribute("viewBox") || "").split(/[ ,]+/).map(Number); if (!(vb[2] / vb[3] > 1.5)) return; g.classList.add("wide"); const w = document.createElement("div"); w.className = "figscroll"; g.replaceWith(w); w.appendChild(g); });
   }
 
   function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -220,7 +226,7 @@
     $("#nm").oninput = (e) => { S.name = e.target.value; save(); $("#cn").textContent = S.name || "________________"; };
   }
 
-  function annex() { const a = C.annexes[view.i]; main.innerHTML = `<h1>${a.title}</h1>${a.html}<div class="chap-nav noprint"><button class="btn" onclick="window.print()">🖨 Imprimir</button></div>`; }
+  function annex() { const a = C.annexes[view.i]; main.innerHTML = `<h1>${a.title}</h1>${a.html}<div class="chap-nav noprint"><button class="btn" onclick="window.print()">🖨 Imprimir</button></div>`; wrapTables(); }
 
   document.addEventListener("click", (e) => {
     const t = e.target.closest("[data-mod],[data-go],[data-chap],[data-quiz],[data-practice],[data-annex]");
