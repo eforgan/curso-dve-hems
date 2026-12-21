@@ -7,7 +7,7 @@ Archivos de esta carpeta (generados desde `data/*.js`; si se edita el contenido,
 | Archivo | Uso |
 |---|---|
 | `Libro_M00.zip` … `Libro_M13.zip` | Un zip por módulo, para **Libro → Importar** (un capítulo por archivo HTML) |
-| `Libro_ANEXOS.zip` | Anexos A–E como capítulos de un Libro |
+| `Libro_ANEXOS.zip` | Anexos A–F como capítulos de un Libro (F: accidentes citados) |
 | `Moodle_BancoPreguntas_DVE_HEMS.gift` | 236 preguntas: por módulo, `Mxx …/Examen del módulo` (5) y `Mxx …/Práctica` (resto, 136 en total); `DVE HEMS/Examen final` (30, no repetidas) |
 
 ## 1. Estructura del curso
