@@ -141,3 +141,10 @@ img{max-width:100%;height:auto}
 .main-aud>div b{font-size:1.05rem}
 .mail-cta{background:#fff;border:1px solid #ffd2b0;border-radius:8px;padding:10px 14px;font-weight:600;overflow-wrap:anywhere}
 .mail-cta a{color:var(--orange)}
+@media print{.tbl{overflow:visible}.tbl table{min-width:0}.hero,.mod-banner{box-shadow:none}}
+.top-logo{max-width:none}
+.kpi{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.figscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:560px){.figscroll svg.fig.wide{min-width:620px;max-width:none}.kpi{grid-template-columns:repeat(2,1fr)}}
+@media print{.figscroll{overflow:visible}.figscroll svg.fig.wide{min-width:0}}
+@media(max-width:560px){.brand{flex:none}.top-logo{height:28px}.gp-l{display:none}.top-right{flex-wrap:nowrap}}
