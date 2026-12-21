@@ -13,7 +13,7 @@ const css=fs.readFileSync(path.join(root,"styles.css"),"utf8")+`
 .sc-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;background:var(--blue);color:#fff;padding:8px 14px;border-bottom:4px solid var(--orange)}
 .sc-top img{height:34px;background:#fff;border-radius:4px;padding:2px}.sc-top .t{font-weight:600;font-size:.95rem}
 .sc-wrap{display:flex;min-height:calc(100vh - 56px)}.sc-nav{width:280px;flex:none;position:sticky;top:56px;height:calc(100vh - 56px);align-self:flex-start;background:#fff;border-right:1px solid var(--line);padding:10px;overflow-y:auto}
-.sc-main{flex:1;max-width:980px;padding:20px 28px 60px;min-width:0}.sc-main img,.sc-main svg{max-width:100%;height:auto}
+.sc-main{flex:1;width:100%;max-width:none;padding:20px 28px 60px;min-width:0}.sc-main img,.sc-main svg{max-width:100%;height:auto}
 .sc-pager{display:flex;justify-content:space-between;gap:10px;margin-top:30px;border-top:1px solid var(--line);padding-top:14px}
 .nav-item.done:before{content:"✓ ";color:var(--ok)}
 .q label{display:block;padding:6px 8px;border-radius:6px;cursor:pointer}.q label:hover{background:#f0f4fb}
