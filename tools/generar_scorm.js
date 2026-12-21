@@ -18,7 +18,9 @@ const css=fs.readFileSync(path.join(root,"styles.css"),"utf8")+`
 .nav-item.done:before{content:"✓ ";color:var(--ok)}
 .q label{display:block;padding:6px 8px;border-radius:6px;cursor:pointer}.q label:hover{background:#f0f4fb}
 .result{padding:14px 18px;border-radius:10px;font-weight:600;margin:16px 0}
-@media(max-width:800px){.sc-wrap{display:block}.sc-nav{width:auto;position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}.sc-main{padding:14px}}`;
+.sc-main{overflow-wrap:break-word}.sc-main pre,.sc-main .callout{overflow-x:auto;white-space:pre-wrap}.sc-main iframe,.sc-main video{max-width:100%}.kpi,.aud{flex-wrap:wrap}
+.sc-sel{display:none}
+@media(max-width:800px){.sc-sel{display:block;width:100%;padding:10px;font-size:1rem;border:1px solid var(--line);border-radius:8px;background:#fff}.sc-nav .nav-item{display:none}.sc-wrap{display:block}.sc-nav{width:auto;position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}.sc-main{padding:14px}}`;
 // API SCORM 1.2 + navegación + examen (funciona también sin LMS, para vista previa)
 const runtime=`
 var API=(function(){var w=window,n=0;while(w&&n<12){if(w.API)return w.API;if(w.parent===w)break;w=w.parent;n++;}if(window.opener&&window.opener.API)return window.opener.API;return null;})();
@@ -28,11 +30,13 @@ var LMS={ok:false,init:function(){if(API){this.ok=String(API.LMSInitialize(""))=
 var t0=Date.now(),cur=0,state={seen:[],best:null};
 function fmtTime(ms){var s=Math.round(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60);s=s%60;function p(x){return(x<10?"0":"")+x}return p(h)+":"+p(m)+":"+p(s)}
 function save(){LMS.set("cmi.core.lesson_location",cur);LMS.set("cmi.suspend_data",JSON.stringify(state));LMS.commit()}
-function nav(){var h="";D.pages.forEach(function(p,i){h+='<button class="nav-item'+(i==cur?" active":"")+(state.seen.indexOf(i)>=0?" done":"")+'" data-i="'+i+'">'+p.t+'</button>'});document.getElementById("nav").innerHTML=h}
+function nav(){var h='<select class="sc-sel" aria-label="Capítulos">';D.pages.forEach(function(p,i){h+='<option value="'+i+'"'+(i==cur?" selected":"")+'>'+(state.seen.indexOf(i)>=0?"✓ ":"")+p.t+'</option>'});h+='</select>';D.pages.forEach(function(p,i){h+='<button class="nav-item'+(i==cur?" active":"")+(state.seen.indexOf(i)>=0?" done":"")+'" data-i="'+i+'">'+p.t+'</button>'});document.getElementById("nav").innerHTML=h}
 function show(i){cur=i;if(state.seen.indexOf(i)<0)state.seen.push(i);var p=D.pages[i],m=document.getElementById("main");
  m.innerHTML=(p.exam?exam():'<h1>'+p.t+'</h1>'+p.h)+'<div class="sc-pager">'+(i>0?'<button class="btn ghost" data-i="'+(i-1)+'">← Anterior</button>':'<span></span>')+(i<D.pages.length-1?'<button class="btn" data-i="'+(i+1)+'">Siguiente →</button>':'<span></span>')+'</div>';
- nav();window.scrollTo(0,0);document.querySelector(".sc-main").scrollTop=0;
+ wrap(m);nav();window.scrollTo(0,0);document.querySelector(".sc-main").scrollTop=0;
  var st=LMS.get("cmi.core.lesson_status");if(st!="passed"&&st!="failed"&&st!="completed")LMS.set("cmi.core.lesson_status","incomplete");save()}
+function wrap(m){m.querySelectorAll("table").forEach(function(t){if(t.parentElement.classList.contains("tbl"))return;var w=document.createElement("div");w.className="tbl";t.parentNode.replaceChild(w,t);w.appendChild(t)});
+ m.querySelectorAll("svg.fig").forEach(function(g){if(g.parentElement.classList.contains("figscroll"))return;var vb=(g.getAttribute("viewBox")||"").split(/[ ,]+/).map(Number);if(!(vb[2]/vb[3]>1.5))return;g.classList.add("wide");var w=document.createElement("div");w.className="figscroll";g.parentNode.replaceChild(w,g);w.appendChild(g)})}
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 var order=[];
 function exam(){order=shuffle(D.exam.map(function(_,i){return i}));
@@ -52,6 +56,7 @@ function grade(){var ok=0,miss=0;order.forEach(function(qi,k){var q=D.exam[qi],s
  document.getElementById("send").remove();
  document.getElementById("res").innerHTML='<div class="result '+(pass?"pass":"fail")+'">'+ok+' de '+D.exam.length+' correctas: '+sc+' %. '+(pass?"Módulo aprobado.":"No alcanzó el "+D.pass+" %: repasá los capítulos y volvé a intentarlo.")+'</div><button class="btn ghost" type="button" id="again">Nuevo intento</button>'}
 var pend=0;function confirmMiss(n){if(pend===1){pend=0;return true}pend=1;document.getElementById("res").innerHTML='<div class="result fail">Faltan '+n+' respuesta(s). Las preguntas sin responder cuentan como incorrectas. Tocá «Enviar respuestas» otra vez para enviar igual.</div>';return false}
+document.addEventListener("change",function(e){if(e.target.classList.contains("sc-sel"))show(+e.target.value)});
 document.addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(b){show(+b.getAttribute("data-i"));return}
  if(e.target.id=="send")grade();if(e.target.id=="again")show(cur)});
 window.addEventListener("beforeunload",function(){LMS.set("cmi.core.session_time",fmtTime(Date.now()-t0));save();LMS.finish()});
