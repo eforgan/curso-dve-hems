@@ -139,3 +139,5 @@ img{max-width:100%;height:auto}
 .hero-aud{margin:12px 0 0;max-width:640px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:8px 12px;font-weight:600}
 .main-aud>div{border-top-color:var(--orange)}
 .main-aud>div b{font-size:1.05rem}
+.mail-cta{background:#fff;border:1px solid #ffd2b0;border-radius:8px;padding:10px 14px;font-weight:600;overflow-wrap:anywhere}
+.mail-cta a{color:var(--orange)}

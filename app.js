@@ -63,6 +63,8 @@
   function home() {
     const tot = C.modules.reduce((a, m) => a + m.hours, 0);
     const ISSUES = "https://github.com/eforgan/curso-dve-hems/issues/new";
+  const MAIL = "eforgan@gruppomodena.com";
+  const MAILTO = `<a href="mailto:${MAIL}?subject=${encodeURIComponent("Curso DVE: observación / sugerencia")}">${MAIL}</a>`;
     main.innerHTML = `<section class="hero" style="background-image:linear-gradient(100deg,rgba(0,32,90,.92) 0%,rgba(0,48,135,.78) 45%,rgba(0,48,135,.25) 100%),url(img/heliport.jpg)">
       <div class="hero-logo"><img src="img/logo_modena_air_service.jpg" alt="Modena Air Service"></div>
       <p class="hero-kicker">Curso para pilotos de Modena Air Service · HEMS y Offshore</p>
@@ -90,7 +92,8 @@
       <li>Coordinar la cabina con callouts, reparto de tareas y autoridad para abortar.</li>
       <li>Evitar la entrada inadvertida en IMC y, si ocurre, ejecutar la recuperación por instrumentos.</li>
       <li>Relacionar los controles BARS y la normativa ANAC con la operación diaria de Modena, en HEMS y en Offshore.</li>
-    </ul></div>
+    </ul>
+    <p style="margin-bottom:0"><strong>Un objetivo compartido:</strong> que el curso mejore con la experiencia de todos. Cualquier observación, sugerencia o experiencia a compartir, remitila a ${MAILTO}.</p></div>
 
     <h2>A quién va dirigido</h2>
     <div class="box key"><strong class="t">El curso es para los pilotos de la empresa</strong><p style="margin:0">Está dirigido a los <strong>pilotos de Modena Air Service, tanto de HEMS como de Offshore</strong>, comandantes y copilotos. Los exámenes de módulo, el examen final y el certificado corresponden a ese público.</p></div>
@@ -116,8 +119,9 @@
 
     <h2>Un curso que mejora con el aporte de todos</h2>
     <div class="card collab"><p style="margin-top:0">Este curso no está terminado: crece con la experiencia de quienes vuelan todos los días. Si encontrás un error, un dato desactualizado o una explicación poco clara, o si tenés un caso, una foto, una técnica o una pregunta de examen que sume, compartilo.</p>
+    <p class="mail-cta">✉️ Cualquier observación, sugerencia o experiencia a compartir, remitila a ${MAILTO}</p>
     <ul><li><strong>En la operación:</strong> comentalo con tu instructor o con el jefe de instrucción, o cargalo como reporte en el SMS.</li>
-    <li><strong>En línea:</strong> dejá tu sugerencia en el <a href="${ISSUES}" target="_blank" rel="noopener">espacio de sugerencias del curso en GitHub</a>.</li>
+    <li><strong>En línea:</strong> también podés dejarla en el <a href="${ISSUES}" target="_blank" rel="noopener">espacio de sugerencias del curso en GitHub</a>.</li>
     <li><strong>Casos propios:</strong> los cuasi accidentes y las lecciones de nuestras bases son el mejor material. Se publican sin nombres y con cultura justa.</li></ul>
     <p style="margin-bottom:0">Cada aporte se revisa y, si corresponde, se incorpora en la siguiente versión del curso y del banco de preguntas.</p></div>
 
