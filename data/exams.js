@@ -170,7 +170,7 @@ COURSE.exams = {
     ],
     final: [
       {"q":"El taller de análisis recomienda comenzar por:","o":["La identificación de la persona responsable del error","Las conclusiones y la causa probable del informe oficial","Las recomendaciones de seguridad que emitió la autoridad","Los hechos sin interpretación, en orden cronológico"],"a":3,"why":"Primero los hechos ordenados en el tiempo; la interpretación viene después, para no forzar los datos a una conclusión."},
-      {"q":"El accidente del AS350 B3 de Alaska (2009) se relaciona sobre todo con:","o":["Continuar el vuelo visual de noche con meteorología que empeoraba","Una falla del rotor de cola durante el vuelo de crucero nocturno","Un error en la carga de combustible antes de iniciar la misión","Una colisión en vuelo con otra aeronave que operaba de noche"],"a":0,"why":"El piloto continuó el vuelo visual de noche con una meteorología que empeoraba."}
+      {"q":"El accidente del AS350 B3 de Alaska (2013) se relaciona sobre todo con:","o":["Continuar el vuelo visual de noche con meteorología que empeoraba","Una falla del rotor de cola durante el vuelo de crucero nocturno","Un error en la carga de combustible antes de iniciar la misión","Una colisión en vuelo con otra aeronave que operaba de noche"],"a":0,"why":"El piloto continuó el vuelo visual de noche con una meteorología que empeoraba."}
     ]
   },
   m12: {

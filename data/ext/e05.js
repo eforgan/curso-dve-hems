@@ -35,7 +35,7 @@ ${H.info("Reflexión", "<p>¿Qué técnica elegirías en cada caso? ¿Qué dato 
     { q: "El estacionario alto con descenso vertical implica:", o: ["Menor exposición y menor potencia", "Ninguna nube durante el descenso", "Mayor exposición y mayor potencia", "Menor potencia que una aproximación normal"], a: 2, why: "El estacionario fuera de efecto suelo exige más potencia, y el descenso vertical deja la nube debajo y alrededor más tiempo." }
   ],
   res: {
-    refs: ["JST (2026). Boletín DVE, §5.3.", "NTSB y JST. Informes de Cibecue y Big Trout Lake (resúmenes en el material del curso)."],
+    refs: ["JST (2026). Boletín DVE, §5.3.", "NTSB. Expediente LAX04LA285 (Cibecue, 2004).", "TSB de Canadá. Informe A95C0026 (Big Trout Lake, 1995)."],
     links: ["jst", "ehest1", "vertAP", "vertBrown", "faaHFH", "nato", "dtic", "ntsb"],
     videos: ["brownExplained", "brownDust", "brownManage", "brownBOWO", "brown3DLZ", "brownAnti", "whiteLanding", "whiteDeep"]
   }
