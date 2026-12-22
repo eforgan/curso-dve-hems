@@ -21,10 +21,10 @@ ${H.key("Recuperación del vuelco dinámico", "<p>Bajar el colectivo de forma su
 <p>El caso del S-92 de Halifax (2019) muestra cómo un DVE puede conducir a un VRS cuando se pierde el control del estado de energía<sup>[3]</sup>.</p>`
     },
     {
-      title: "Casos analizados: brownout con vuelco (Cibecue, LQ-FKA)",
+      title: "Casos analizados: brownout y aterrizaje duro (Cibecue, LQ-FKA)",
       html: `
 <h3>Cibecue, Arizona</h3>
-<p>En un aterrizaje en un campo de béisbol de tierra, el piloto encontró polvo en la aproximación; al descender, la nube lo envolvió y la aeronave terminó volcando. Ilustra que <em>conocer el sitio no evita el brownout</em> y que la altura de decisión debe definirse antes<sup>[4]</sup>.</p>
+<p>En un aterrizaje en un campo de béisbol de tierra, el piloto encontró polvo en la aproximación; a unos 3 ft la nube lo envolvió y la aeronave tocó con fuerza (aterrizaje duro, botalón dañado, sin heridos; no volcó). Ilustra que <em>conocer el sitio no evita el brownout</em> y que la altura de decisión debe definirse antes<sup>[4]</sup>.</p>
 <h3>LQ-FKA (BK117, Argentina)</h3>
 <p>El análisis de la JST destacó omisiones en la planificación (sin riego, sin análisis del fenómeno, sin procedimiento nocturno), un señalero con capacitación limitada y comunicaciones insuficientes<sup>[5]</sup>. Es una cadena de <em>controles ausentes</em>, no de un único error de pilotaje.</p>
 ${H.info("Pregunta guía", "<p>¿Qué control —de los seis del Bowtie de M13— habría interrumpido cada caso?</p>")}`
@@ -41,7 +41,7 @@ ${H.info("Pregunta guía", "<p>¿Qué control —de los seis del Bowtie de M13�
       "EHEST. <em>HE1: Helicopter Aerodynamics and Operational Hazards (VRS, LTE, rollover)</em>.",
       "EASA. <em>Safety Information: Loss of Tail Rotor Effectiveness</em>.",
       "SKYbrary / TSB Canadá A19A0055 (S-92, Halifax, 2019).",
-      "NTSB. Caso de Cibecue, Arizona, según el material del curso (verificar el informe original).",
+      "NTSB. Expediente LAX04LA285, AS350B3 N5226R, Cibecue, Arizona, 26/06/2004.",
       "JST (2026). <em>Boletín Helicópteros: entornos visuales degradados</em>, §4 LQ-FKA."
     ],
     links: ["ehest1", "ehest2", "easaLTE", "faaHFH", "skyS92", "skyTSB", "ntsb", "jstLQFKA", "jst", "vertBrown", "wikiBrown"],

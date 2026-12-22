@@ -2,7 +2,7 @@ const fs=require("fs"),path=require("path");global.window=global;
 // Uso: node tools/generar_moodle.js   (desde cualquier carpeta; requiere Node y Python 3 para armar los zips)
 // Lee data/*.js y escribe moodle/: banco GIFT, HTML por capítulo y Libro_Mxx.zip
 const root=path.resolve(__dirname,"..");
-const files=["core","catalog",...Array.from({length:14},(_,i)=>"m"+String(i).padStart(2,"0")),...Array.from({length:13},(_,i)=>"ext/e"+String(i).padStart(2,"0")),"ext/bars","ext2/x00_catalogo","ext2/x01","ext2/x02","ext2/x03","ext2/x04","ext2/x05","ext2/x06","ext2/x07","ext2/x08","ext2/x09","ext2/x11","ext2/x12","ext/offshore","annex","exams"];
+const files=["core","catalog",...Array.from({length:14},(_,i)=>"m"+String(i).padStart(2,"0")),...Array.from({length:13},(_,i)=>"ext/e"+String(i).padStart(2,"0")),"ext/bars","ext2/x00_catalogo","ext2/x01","ext2/x02","ext2/x03","ext2/x04","ext2/x05","ext2/x06","ext2/x07","ext2/x08","ext2/x09","ext2/x11","ext2/x12","ext/offshore","annex","ext/accidentes","exams"];
 for(const f of files)(0,eval)(fs.readFileSync(path.join(root,"data",f+".js"),"utf8"));
 COURSE.finalize();
 fs.mkdirSync(path.join(root,"moodle"),{recursive:true});
