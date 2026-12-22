@@ -174,7 +174,7 @@ function nav(){var h='<select class="sc-sel" aria-label="Capítulos">';D.pages.f
 function show(i){cur=i;if(state.seen.indexOf(i)<0)state.seen.push(i);var p=D.pages[i],m=document.getElementById("main");
  m.innerHTML=(p.exam?exam():'<h1>'+p.t+'</h1>'+p.h)+'<div class="sc-pager">'+(i>0?'<button class="btn ghost" data-i="'+(i-1)+'">← Anterior</button>':'<span></span>')+(i<D.pages.length-1?'<button class="btn" data-i="'+(i+1)+'">Siguiente →</button>':'<span></span>')+'</div>';
  wrap(m);nav();window.scrollTo(0,0);document.querySelector(".sc-main").scrollTop=0;
- var st=LMS.get("cmi.core.lesson_status");if(st!="passed"&&st!="failed"&&st!="completed")LMS.set("cmi.core.lesson_status","incomplete");save()}
+ var st=LMS.get("cmi.core.lesson_status");if(!D.exam.length&&state.seen.length>=D.pages.length){if(st!="completed")LMS.set("cmi.core.lesson_status","completed")}else if(st!="passed"&&st!="failed"&&st!="completed")LMS.set("cmi.core.lesson_status","incomplete");save()}
 function wrap(m){m.querySelectorAll("table").forEach(function(t){if(t.parentElement.classList.contains("tbl"))return;var w=document.createElement("div");w.className="tbl";t.parentNode.replaceChild(w,t);w.appendChild(t)});
  m.querySelectorAll("svg.fig").forEach(function(g){if(g.parentElement.classList.contains("figscroll"))return;var vb=(g.getAttribute("viewBox")||"").split(/[ ,]+/).map(Number);if(!(vb[2]/vb[3]>1.5))return;g.classList.add("wide");var w=document.createElement("div");w.className="figscroll";g.parentNode.replaceChild(w,g);w.appendChild(g)})}
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}

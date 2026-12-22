@@ -34,7 +34,7 @@ function nav(){var h='<select class="sc-sel" aria-label="Capítulos">';D.pages.f
 function show(i){cur=i;if(state.seen.indexOf(i)<0)state.seen.push(i);var p=D.pages[i],m=document.getElementById("main");
  m.innerHTML=(p.exam?exam():'<h1>'+p.t+'</h1>'+p.h)+'<div class="sc-pager">'+(i>0?'<button class="btn ghost" data-i="'+(i-1)+'">← Anterior</button>':'<span></span>')+(i<D.pages.length-1?'<button class="btn" data-i="'+(i+1)+'">Siguiente →</button>':'<span></span>')+'</div>';
  wrap(m);nav();window.scrollTo(0,0);document.querySelector(".sc-main").scrollTop=0;
- var st=LMS.get("cmi.core.lesson_status");if(st!="passed"&&st!="failed"&&st!="completed")LMS.set("cmi.core.lesson_status","incomplete");save()}
+ var st=LMS.get("cmi.core.lesson_status");if(!D.exam.length&&state.seen.length>=D.pages.length){if(st!="completed")LMS.set("cmi.core.lesson_status","completed")}else if(st!="passed"&&st!="failed"&&st!="completed")LMS.set("cmi.core.lesson_status","incomplete");save()}
 function wrap(m){m.querySelectorAll("table").forEach(function(t){if(t.parentElement.classList.contains("tbl"))return;var w=document.createElement("div");w.className="tbl";t.parentNode.replaceChild(w,t);w.appendChild(t)});
  m.querySelectorAll("svg.fig").forEach(function(g){if(g.parentElement.classList.contains("figscroll"))return;var vb=(g.getAttribute("viewBox")||"").split(/[ ,]+/).map(Number);if(!(vb[2]/vb[3]>1.5))return;g.classList.add("wide");var w=document.createElement("div");w.className="figscroll";g.parentNode.replaceChild(w,g);w.appendChild(g)})}
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
@@ -62,11 +62,11 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-i]")
 window.addEventListener("beforeunload",function(){LMS.set("cmi.core.session_time",fmtTime(Date.now()-t0));save();LMS.finish()});
 LMS.init();try{var sd=LMS.get("cmi.suspend_data");if(sd)state=JSON.parse(sd)}catch(e){}
 var loc=parseInt(LMS.get("cmi.core.lesson_location"),10);show(isNaN(loc)||loc>=D.pages.length?0:loc);`;
-const manifest=(id,title)=>`<?xml version="1.0" encoding="UTF-8"?>
+const manifest=(id,title,mastery=true)=>`<?xml version="1.0" encoding="UTF-8"?>
 <manifest identifier="DVE_${id}" version="1.0" xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2" xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd http://www.imsglobal.org/xsd/imsmd_rootv1p2p1 imsmd_rootv1p2p1.xsd http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
 <metadata><schema>ADL SCORM</schema><schemaversion>1.2</schemaversion></metadata>
 <organizations default="ORG_${id}"><organization identifier="ORG_${id}"><title>${xml(title)}</title>
-<item identifier="ITEM_${id}" identifierref="RES_${id}"><title>${xml(title)}</title><adlcp:masteryscore>${PASS}</adlcp:masteryscore></item></organization></organizations>
+<item identifier="ITEM_${id}" identifierref="RES_${id}"><title>${xml(title)}</title>${mastery?`<adlcp:masteryscore>${PASS}</adlcp:masteryscore>`:""}</item></organization></organizations>
 <resources><resource identifier="RES_${id}" type="webcontent" adlcp:scormtype="sco" href="index.html"><file href="index.html"/><file href="logo.jpg"/></resource></resources>
 </manifest>`;
 const logo=fs.readFileSync(path.join(root,"img","logo_modena_air_service.jpg"));
@@ -86,6 +86,16 @@ for(const m of COURSE.modules){
   fs.writeFileSync(path.join(d,"index.html"),html);fs.writeFileSync(path.join(d,"imsmanifest.xml"),manifest("M"+mm,title));fs.writeFileSync(path.join(d,"logo.jpg"),logo);
   resumen.push({mm,title,hours:m.hours,chapters:m.chapters.length,subtitle:m.subtitle||""});
 }
+// Anexos A–F en un paquete sin examen (se completa al recorrer todas las páginas)
+{const title="Anexos — Vuelo HEMS en Entornos Visuales Degradados";
+ const intro=`<p>Material de consulta del curso: ${COURSE.annexes.map(a=>a.title).join(" · ")}.</p><p class="meta">${AUD}</p><p class="meta">Recorré los anexos con el menú o con «Siguiente». No tienen examen. Para imprimir una tarjeta o checklist, usá la impresión del navegador.</p>`;
+ const D={pages:[{t:"Presentación",h:intro},...COURSE.annexes.map(a=>({t:a.title,h:a.html}))],exam:[],pass:PASS};
+ const html=`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${xml(title)}</title><style>${css}</style></head><body>
+<header class="sc-top"><img src="logo.jpg" alt="Modena Air Service"><span class="t">Anexos del curso</span></header>
+<div class="sc-wrap"><nav class="sc-nav" id="nav"></nav><main class="sc-main" id="main"></main></div>
+<script>var D=${JSON.stringify(D).replace(/<\/script/gi,"<\\/script")};${runtime}</script></body></html>`;
+ const d=path.join(out,"ANEXOS");fs.mkdirSync(d,{recursive:true});
+ fs.writeFileSync(path.join(d,"index.html"),html);fs.writeFileSync(path.join(d,"imsmanifest.xml"),manifest("ANEXOS",title,false));fs.writeFileSync(path.join(d,"logo.jpg"),logo);}
 // Portada para la sección General del curso en Moodle (estilos en línea: el editor de Moodle quita <style>)
 const tot=COURSE.modules.reduce((a,m)=>a+m.hours,0);
 const B="#003087",O="#ff6600";
