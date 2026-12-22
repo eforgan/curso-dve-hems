@@ -24,6 +24,8 @@ ${H.warn("Cuidado con el automatismo", "<p>En un evento real la sorpresa y el es
       html: `
 <h3>S-76B en Los Ángeles (NTSB/AAR-21/01)</h3>
 <p>El NTSB determinó como causa probable la decisión del piloto de continuar el vuelo VFR hacia IMC, lo que condujo a desorientación espacial y pérdida de control; entre los factores contribuyentes citó una supervisión de SMS inadecuada del operador<sup>[3]</sup>. Es un caso paradigmático: <em>una decisión previa</em> (continuar) generó el escenario en que los sentidos engañan.</p>
+<h3>R44 en el lago Ranco, Chile (06/02/2024)</h3>
+<p>El helicóptero que pilotaba el expresidente Sebastián Piñera cayó al lago a unos 172 m del punto de despegue. Según la DGAC de Chile, el parabrisas se empañó de golpe por dentro (<em>flash fogging</em>) durante el ascenso inicial: el piloto perdió las referencias visuales <strong>desde el interior de la cabina</strong>, con buen tiempo afuera, y entró en un descenso que no percibió. Muestra que el DVE no siempre viene del exterior. Ficha completa al final del módulo.</p>
 <h3>Lecciones comunes a los casos IIMC/desorientación</h3>
 <table>
 <tr><th>Patrón</th><th>Qué se observa</th><th>Contramedida</th></tr>
