@@ -152,21 +152,6 @@ ${f.note ? `<p class="meta"><strong>Nota de verificación:</strong> ${f.note}</p
       note: "Versiones anteriores del curso fechaban este accidente en 2009; la fecha correcta según el NTSB es el 30 de marzo de 2013.",
       src: `${a("https://www.ntsb.gov/investigations/Pages/ANC13GA036.aspx", "NTSB, página de la investigación ANC13GA036")} · ${a("https://flightsafety.org/asw-article/punitive-culture/", "FSF, «Punitive Culture» (AeroSafety World)")}`
     },
-    {
-      id: "hems2014", match: [/HEMS AS350, 2014/],
-      title: "«HEMS AS350, 2014 (noche)» — caso no identificado",
-      when: "No determinado.",
-      aircraft: "AS350 (según el texto del curso).",
-      flight: "HEMS nocturno con encuentro de IMC.",
-      outcome: "No determinado.",
-      inv: "No se encontró el informe.",
-      what: `<p>El módulo 11 resume un caso: encuentro con IMC de noche, el piloto viró y descendió hasta el terreno, el NTSB lo atribuyó a desorientación espacial y el piloto había practicado un ejercicio de IIMC poco antes.</p>`,
-      findings: `<p>Con esos datos no fue posible identificar el accidente en la base del NTSB ni en las fuentes citadas por el curso (AOPA, AIN, FSF). Por eso <strong>no se presenta una conclusión de investigación</strong>. Mientras no se identifique, el caso debe leerse como ilustrativo y no como evidencia.</p>`,
-      actions: "",
-      lesson: `<p>La idea que ilustra es válida y está respaldada por otros casos documentados (N72EX, N911AA): practicar la recuperación no reemplaza la evitación ni el uso del piloto automático.</p>`,
-      note: "Si alguien del equipo conoce la matrícula o el lugar, conviene completarlo o reemplazar el caso por uno documentado.",
-      src: "—"
-    },
     // ---------------- Otros casos DVE ----------------
     {
       id: "s92", match: [/S-92/, /\bS92\b/, /Halifax/, /A19A0055/],
@@ -201,6 +186,22 @@ ${f.note ? `<p class="meta"><strong>Nota de verificación:</strong> ${f.note}</p
       lesson: `<p>No hace falta nube de rotor para perder las referencias: un río helado bajo un cielo blanco no da horizonte ni textura. Volar bajo para “mantener la visual” reduce justamente el margen para recuperar con instrumentos.</p>`,
       note: "Datos tomados del resumen del MAK publicado en Aviation Safety Network y de la ficha de SKYbrary citada en el curso; el informe final del MAK está en ruso.",
       src: `${a("https://mak-iac.org/en/rassledovaniya/as-350-ra-04037-29-11-2015/", "MAK, página de la investigación")} · ${a("https://aviation-safety.net/wikibase/181815", "Aviation Safety Network, registro 181815")}`
+    },
+    {
+      id: "pinera", match: [/Pi\u00f1era/, /Lago Ranco|lago Ranco/, /CC-PHP/],
+      title: "Lago Ranco, Chile — Robinson R44 II CC-PHP (06/02/2024)",
+      when: "6 de febrero de 2024, 14:57 (hora local). Lago Ranco, Región de Los Ríos (Chile), a unos 172 m del punto de despegue.",
+      aircraft: "Robinson R44 II, CC-PHP (2007), operación privada; matrícula a nombre de Transportes Ícaro S.A.",
+      flight: "Vuelo privado VFR de regreso desde una propiedad en Ilihue (orilla sur del lago) hacia Coique (Futrono). Piloto: el expresidente Sebastián Piñera, piloto privado de helicóptero con unas 569 h, todas en el tipo.",
+      outcome: "4 ocupantes: el piloto murió ahogado; los 3 pasajeros salieron a nado y fueron rescatados por botes. El helicóptero se hundió.",
+      inv: "DGAC de Chile (Departamento de Prevención de Accidentes), Informe final de investigación de accidente de aviación N.° 2047-24 (cerrado el 17/06/2025, difundido el 10/10/2025).",
+      what: `<p>Había llovizna y la ropa de los ocupantes estaba húmeda al subir. El primer intento de arranque falló y el segundo funcionó unos 5 minutos después. En el estacionario el parabrisas se empañó; el piloto dijo que volaría cerca de la costa para tener mejor visibilidad. Tras un viraje de 180° y el ascenso inicial, las referencias visuales se degradaron y el helicóptero inició un descenso que el piloto no percibió, hasta impactar el agua. Las ventilaciones laterales estaban cerradas.</p>`,
+      findings: `<p><strong>Causa (DGAC):</strong> pérdida inadvertida de referencias visuales desde el interior de la cabina por un empañamiento súbito del parabrisas (<em>flash fogging</em>) durante el ascenso inicial, que llevó a un descenso inadvertido hasta el lago. La DGAC lo clasificó como vuelo controlado contra el terreno (CFIT) y, según la prensa, describe una desorientación espacial de tipo I (no reconocida).</p>
+<p>Factores señalados: el contraste de temperatura y humedad dentro de la cabina (ocupantes mojados, llovizna), las ventilaciones laterales cerradas, que favorecieron la condensación, y el vuelo visual en condiciones marginales. No se encontraron fallas mecánicas ni estructurales; el examen toxicológico fue negativo. La DGAC consideró que la meteorología era apta para el vuelo visual.</p>`,
+      actions: `<ul><li>Recomendación: reforzar la instrucción de los pilotos privados en el uso de la ventilación y la calefacción de cabina para prevenir la condensación, y en la toma de decisiones en vuelo visual con condiciones marginales.</li></ul>`,
+      lesson: `<p>El DVE puede generarse dentro de la cabina: un parabrisas empañado elimina las referencias tan rápido como una nube de polvo, aunque afuera haya buen tiempo. Si la visibilidad se degrada en el estacionario, la decisión segura es aterrizar y desempañar (ventilación, calefacción o desempañador según el RFM), no despegar para buscar visual. Si ya se está en vuelo, se aplica la misma regla que en el IIMC: instrumentos, actitud y potencia de ascenso.</p>`,
+      note: "No se encontró el informe en el sitio de la DGAC; la ficha se basa en la cobertura del informe final hecha por BioBioChile, Emol y La Tercera (10/10/2025).",
+      src: `${a("https://www.biobiochile.cl/noticias/nacional/chile/2025/10/10/dgac-confirma-que-pinera-murio-tras-empanamiento-interno-de-su-helicoptero.shtml", "BioBioChile, 10/10/2025")} · ${a("https://www.emol.com/noticias/Nacional/2025/10/10/1180092/accidente-lago-ranco-pinera-informe.html", "Emol, 10/10/2025")} · ${a("https://www.latercera.com/nacional/noticia/flash-flogging-informe-final-de-la-dgac-concluye-que-helicoptero-de-pinera-choco-por-falta-de-visibilidad-en-la-cabina/", "La Tercera, 10/10/2025")}`
     },
     // ---------------- Offshore, Mar del Norte (AAIB) ----------------
     {
